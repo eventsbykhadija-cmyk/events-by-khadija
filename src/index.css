@@ -1,0 +1,263 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 36 60% 98%;
+    --foreground: 24 18% 22%;
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: 'Jost', system-ui, sans-serif;
+  }
+
+  ::selection {
+    background-color: #EFC3CB;
+    color: #43352C;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-6 py-3 text-sm font-semibold text-white bg-gradient-to-r from-primary-500 to-primary-600 rounded-full hover:from-rosegold-500 hover:to-rosegold-600 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary-400 focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none;
+    box-shadow: 0 10px 30px -12px rgba(185, 143, 62, 0.45);
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-6 py-3 text-sm font-semibold text-primary-700 bg-ivory border border-champagne-300 rounded-full hover:bg-beige hover:border-champagne-400 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary-400 focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center px-6 py-3 text-sm font-semibold text-primary-700 bg-white border border-champagne-300 rounded-full hover:bg-beige transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary-400 focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .card {
+    @apply bg-[#FFFEFB] rounded-2xl border border-champagne-200/80 shadow-sm overflow-hidden transition-all duration-200 hover:border-champagne-300;
+  }
+
+  .card:hover {
+    box-shadow: 0 10px 30px -12px rgba(185, 143, 62, 0.45);
+  }
+
+  .input-field {
+    @apply block w-full px-4 py-3 text-sm text-ink bg-white border border-champagne-200 rounded-xl focus:ring-2 focus:ring-primary-300 focus:border-primary-400 outline-none transition-all placeholder:text-stone-400;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-ink mb-1;
+  }
+
+  .eyebrow {
+    @apply inline-block px-4 py-1.5 bg-rosegold-50 text-rosegold-600 border border-rosegold-200 text-xs font-semibold uppercase tracking-[0.2em] rounded-full;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* CMS theme (published from Website CMS -> Theme & Design). Scoped to the
+   public site wrapper (.cms-public) so the admin panel keeps its own look. */
+body {
+  background-color: var(--cms-bg, #FFFBF5);
+}
+
+.cms-public {
+  font-family: var(--cms-body-font, 'Jost', system-ui, sans-serif);
+  background-color: var(--cms-bg, #FFFBF5);
+}
+
+.cms-public .font-playfair {
+  font-family: var(--cms-heading-font, 'Playfair Display', Georgia, serif);
+}
+
+.cms-public .btn-primary,
+.cms-public .btn-secondary,
+.cms-public .btn-outline {
+  border-radius: var(--cms-btn-radius, 9999px);
+}
+
+.floral-bg {
+    background-image:
+      radial-gradient(circle at 8% 12%, rgba(239, 195, 203, 0.35) 0, transparent 22%),
+      radial-gradient(circle at 92% 18%, rgba(220, 192, 136, 0.35) 0, transparent 20%),
+      radial-gradient(circle at 88% 85%, rgba(179, 196, 163, 0.28) 0, transparent 24%),
+      radial-gradient(circle at 10% 90%, rgba(234, 217, 176, 0.4) 0, transparent 22%);
+  }
+
+.gold-frame {
+  box-shadow: 0 0 0 1px rgba(203, 164, 95, 0.55), 0 0 0 6px #FFFBF5, 0 0 0 7px rgba(203, 164, 95, 0.35);
+}
+
+/* ---- Motion system (CMS-controlled via MotionProvider) ---- */
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes logoIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes loaderBar {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(320%); }
+}
+@keyframes kenBurns {
+  from { transform: scale(1.14); }
+  to { transform: scale(1); }
+}
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes lightboxIn {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes slideFade {
+  from { opacity: 0; transform: translateX(26px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes shimmerSweep {
+  from { background-position: -400px 0; }
+  to { background-position: 400px 0; }
+}
+
+.brand-logo-img {
+  animation: logoIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-kenburns {
+  animation: kenBurns 2.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero-float {
+  animation: floatY 7s ease-in-out infinite;
+}
+
+.btn-primary:active,
+.btn-secondary:active,
+.btn-outline:active {
+  transform: scale(0.97);
+}
+
+.input-field:focus {
+  box-shadow: 0 0 0 3px rgba(185, 143, 62, 0.18);
+}
+
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #CBA45F, #B76E79);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-link:hover::after,
+.nav-link[data-active='true']::after {
+  transform: scaleX(1);
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #f3e9da 25%, #fbf6ec 37%, #f3e9da 63%);
+  background-size: 800px 100%;
+  animation: shimmerSweep 1.6s linear infinite;
+  border-radius: 0.75rem;
+}
+
+.admin-enter {
+  animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.admin-shell tbody tr {
+  animation: fadeUp 0.35s ease both;
+}
+.admin-shell tbody tr:nth-child(2) { animation-delay: 0.03s; }
+.admin-shell tbody tr:nth-child(3) { animation-delay: 0.06s; }
+.admin-shell tbody tr:nth-child(4) { animation-delay: 0.09s; }
+.admin-shell tbody tr:nth-child(5) { animation-delay: 0.12s; }
+
+html[data-motion='off'] *,
+html.motion-reduced * {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Admin dark theme (toggled from the admin topbar; class on <html>).
+   Scoped to .admin-shell so public pages keep the ivory brand look. */
+.dark .admin-shell {
+  background-color: #1D1610;
+  color: #F1E6D6;
+}
+
+.dark .admin-shell .card {
+  background-color: #2A2119;
+  border-color: #4A3A28;
+  color: #F1E6D6;
+}
+
+.dark .admin-shell .input-field {
+  background-color: #2A2119;
+  border-color: #4A3A28;
+  color: #F5EBDD;
+}
+
+.dark .admin-shell .input-field::placeholder {
+  color: #8A7A66;
+}
+
+.dark .admin-shell thead th {
+  color: #CBB58F;
+}
+
+.dark .admin-shell thead {
+  background-color: #241B12;
+}
+
+.dark .admin-shell tbody td {
+  color: #D9CBB4;
+}
+
+.dark .admin-shell aside {
+  background-color: #241B12;
+  border-color: #4A3A28;
+}
+
+.dark .admin-shell .admin-topbar {
+  background-color: #241B12;
+  border-color: #4A3A28;
+}
+
+.dark .admin-shell select.input-field option {
+  background-color: #2A2119;
+  color: #F5EBDD;
+}
+

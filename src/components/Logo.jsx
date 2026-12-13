@@ -52,7 +52,7 @@ const Logo = ({
     ? (branding.logoLightUrl || branding.logoUrl || settings.logoUrl || '')
     : (branding.logoDarkUrl || branding.logoUrl || settings.logoUrl || '');
   const src = imgSrc !== undefined ? imgSrc || '' : (useSettings ? cmsSrc : '');
-  const fileSrc = src || '/logo.png';
+  const fileSrc = src || '';
   const [imgFailed, setImgFailed] = useState(false);
 
   useEffect(() => { setImgFailed(false); }, [fileSrc]);
@@ -70,7 +70,7 @@ const Logo = ({
 
   const wordmarkClasses = `brand-logo-img flex items-center gap-2.5 shrink-0 ${className || ''}`;
 
-  if (!imgFailed && effectiveVariant !== 'wordmark') {
+  if (!imgFailed && fileSrc && effectiveVariant !== 'wordmark') {
     return (
       <img
         src={fileSrc}

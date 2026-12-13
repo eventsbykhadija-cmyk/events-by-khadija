@@ -17,7 +17,7 @@ const SOCIALS = [
 const Footer = () => {
   const { settings } = usePublishedSettings();
   const { items } = usePublishedNavigation();
-  const motion = useMotionSettings();
+  const motionSettings = useMotionSettings();
   const [showTop, setShowTop] = useState(false);
   useEffect(() => {
     const onScroll = () => setShowTop(window.scrollY > 600);
@@ -169,7 +169,7 @@ const Footer = () => {
         transition={{ duration: 0.3 }}
         type="button"
         aria-label="Back to top"
-        onClick={() => window.scrollTo({ top: 0, behavior: motion.enabled ? 'smooth' : 'auto' })}
+        onClick={() => window.scrollTo({ top: 0, behavior: motionSettings.enabled ? 'smooth' : 'auto' })}
         className="fixed bottom-5 right-5 z-40 h-11 w-11 rounded-full bg-gradient-to-br from-primary-500 to-rosegold-500 text-white shadow-gold flex items-center justify-center hover:-translate-y-1 active:scale-95 transition-all duration-300"
         style={{
           pointerEvents: showTop ? 'auto' : 'none',

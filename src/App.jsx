@@ -1,7 +1,7 @@
 import React, { Suspense, lazy } from 'react';
 import { Routes, Route, Navigate, Link, useLocation } from 'react-router-dom';
 import { ShieldAlert } from 'lucide-react';
-import { AuthProvider } from './contexts/AuthContext';
+import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { usePermissions } from './lib/permissions';
 import { MotionProvider, BrandLoader } from './components/motion/Motion';
 
@@ -45,6 +45,14 @@ const ServicesAdmin = lazy(() => import('./pages/admin/ServicesAdmin'));
 const WebsiteCMS = lazy(() => import('./pages/admin/WebsiteCMS'));
 const Settings = lazy(() => import('./pages/admin/Settings'));
 const SecuritySettings = lazy(() => import('./pages/admin/SecuritySettings'));
+
+function RequireAuth({ children }) {
+  const { user, loading, isAuthenticated } = useAuth();
+  const location = useLocation();
+  if (loading) return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
+  if (!isAuthenticated) return <Navigate to="/login" state={{ from: location }} replace />;
+  return children;
+}
 
 function RequireModule({ module, label, children }) {
   const { can, role } = usePermissions();
@@ -106,7 +114,7 @@ function App() {
           <Route path="/register" element={<Register />} />
 
           {/* Admin routes with Sidebar + topbar shell */}
-          <Route element={<AdminLayout />}>
+          <Route element={<RequireAuth><AdminLayout /></RequireAuth>}>
             <Route path="/dashboard" element={guard('dashboard', 'Dashboard', <Dashboard />)} />
             <Route path="/calendar" element={guard('calendar', 'Calendar & Tasks', <CalendarTasks />)} />
             <Route path="/events" element={guard('events', 'Events', <Events />)} />

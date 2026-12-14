@@ -27,6 +27,7 @@ const NAV_ITEMS = [
   { name: 'Website CMS', path: '/website-cms', module: 'website_cms', icon: Globe },
   { name: 'Roles & Permissions', path: '/roles', module: 'roles', icon: Shield },
   { name: 'Settings', path: '/settings', module: 'settings', icon: Settings },
+  { name: 'Security', path: '/security', module: 'settings', icon: Settings },
 ];
 
 const sidebarItemVariants = {

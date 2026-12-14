@@ -178,7 +178,7 @@ const Footer = () => {
       >
         <ArrowUp size={18} />
       </motion.button>
-    </footer>
+      <div className="text-center py-3"><Link to="/dashboard" className="btn-primary">Admin Dashboard</Link></div></footer>
   );
 };
 

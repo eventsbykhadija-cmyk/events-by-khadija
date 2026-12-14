@@ -44,4 +44,3 @@ const SecuritySettings = () => {
 };
 
 export default SecuritySettings;
-EOF

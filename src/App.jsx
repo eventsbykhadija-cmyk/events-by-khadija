@@ -44,6 +44,7 @@ const Staff = lazy(() => import('./pages/admin/Staff'));
 const ServicesAdmin = lazy(() => import('./pages/admin/ServicesAdmin'));
 const WebsiteCMS = lazy(() => import('./pages/admin/WebsiteCMS'));
 const Settings = lazy(() => import('./pages/admin/Settings'));
+const SecuritySettings = lazy(() => import('./pages/admin/SecuritySettings'));
 
 function RequireModule({ module, label, children }) {
   const { can, role } = usePermissions();
@@ -124,6 +125,7 @@ function App() {
             <Route path="/services-admin" element={guard('services', 'Services', <ServicesAdmin />)} />
             <Route path="/website-cms" element={guard('website_cms', 'Website CMS', <WebsiteCMS />)} />
             <Route path="/settings" element={guard('settings', 'Settings', <Settings />)} />
+            <Route path="/security" element={guard('settings', 'Security', <SecuritySettings />)} />
           </Route>
 
           <Route path="*" element={<Navigate to="/" replace />} />
